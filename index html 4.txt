@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Age Calculator</title>
+
+<style>
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#89f7fe,#66a6ff);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:15px;
+text-align:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<h1>Age Calculator 🎂</h1>
+
+<input type="date" id="birthdate">
+<button onclick="calculateAge()">Calculate Age</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+function calculateAge(){
+let birthdate=document.getElementById("birthdate").value;
+
+if(birthdate==""){
+document.getElementById("result").innerHTML="Please enter your birth date";
+return;
+}
+
+let birth=new Date(birthdate);
+let today=new Date();
+
+let age=today.getFullYear()-birth.getFullYear();
+
+let m=today.getMonth()-birth.getMonth();
+
+if(m<0 || (m===0 && today.getDate()<birth.getDate())){
+age--;
+}
+
+document.getElementById("result").innerHTML="Your age is: "+age+" years";
+}
+</script>
+
+</body>
+</html>
